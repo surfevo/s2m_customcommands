@@ -24,9 +24,7 @@
 #include <vector>
 
 namespace fs = std::filesystem;
-
-namespace s2m_customcommands
-{
+using namespace s2m_customcommands;
 
 namespace
 {
@@ -174,7 +172,6 @@ private:
 
 S2MCustomCommandsPlugin g_Plugin;
 SOURCE2MOD_EXPOSE(g_Plugin);
-SOURCE2MOD_GLOBALVARS();
 
 bool S2MCustomCommandsPlugin::Load(ISource2ModAPI* api, char* error, size_t maxlen, bool late)
 {
@@ -557,5 +554,3 @@ void S2MCustomCommandsPlugin::OnHelpCommand(const Source2ModCommandContext& ctx,
     const CommandContextData pCtx = BuildPlayerContext(player, "", {});
     SendHelpList(player, pCtx);
 }
-
-} // namespace s2m_customcommands
