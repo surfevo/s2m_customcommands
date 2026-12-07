@@ -26,6 +26,8 @@
 namespace fs = std::filesystem;
 using namespace s2m_customcommands;
 
+SOURCE2MOD_GLOBALVARS();
+
 namespace
 {
 
