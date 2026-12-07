@@ -1,0 +1,107 @@
+{
+  "chat_prefix": "[Sunucu]",
+  "reload_permission": "customcommands.admin",
+  "help_triggers": [
+    "komutlar",
+    "help",
+    "commands"
+  ],
+  "no_permission_msg": "{red}Bu komutu kullanmak icin yetkiniz yok.",
+  "cooldown_msg": "{gold}Bu komutu tekrar kullanmak icin {white}{seconds}sn {gold}bekleyin.",
+  "team_denied_msg": "{red}Bu komut mevcut takiminizda kullanilamaz.",
+  "map_denied_msg": "{red}Bu komut bu haritada kullanilamaz.",
+  "alive_only_msg": "{red}Bu komutu kullanmak icin hayatta olmalisiniz.",
+  "commands": [
+    {
+      "id": "discord",
+      "triggers": [
+        "discord",
+        "dc"
+      ],
+      "description": "Discord sunucu davet baglantisi",
+      "cooldown_player": 5,
+      "visibility": "self",
+      "chat_lines": [
+        "{prefix} {lightblue}Discord sunucumuza katil: {white}discord.gg/sunucunuz"
+      ],
+      "center_html": "<font color='#5865F2'><b>DISCORD SUNUCUMUZ</b></font><br><font color='#FFFFFF'>discord.gg/sunucunuz</font>",
+      "center_html_duration": 6
+    },
+    {
+      "id": "kurallar",
+      "triggers": [
+        "kurallar",
+        "rules"
+      ],
+      "description": "Sunucu kurallarini gosterir",
+      "cooldown_player": 10,
+      "visibility": "self",
+      "chat_lines": [
+        "{prefix} {gold}--- Sunucu Kurallari ---",
+        "{green}1.{white} Hile, script ve bug kullanimi kalici ban sebebidir.",
+        "{green}2.{white} Saygili olun, kufur/hakaret ve reklam yasaktir.",
+        "{green}3.{white} Admin kararlarina itiraz icin Discord'u kullanin."
+      ],
+      "center_html": "<font color='#F59E0B'><b>SUNUCU KURALLARI</b></font><br><font color='#E2E8F0'>1. Hile/Bug Yasak<br>2. Kufur/Reklam Yasak<br>3. Sohbete Saygi</font>",
+      "center_html_duration": 8
+    },
+    {
+      "id": "vip",
+      "triggers": [
+        "vip",
+        "market"
+      ],
+      "description": "VIP ozellikleri ve satin alma bilgisi",
+      "cooldown_player": 5,
+      "visibility": "self",
+      "chat_lines": [
+        "{prefix} {gold}VIP Ozellikleri: {white}Ozel skinler, bicaklar, etiketler ve oncelikli slot!",
+        "{prefix} {green}Detaylar icin Discord: {white}!dc"
+      ],
+      "center_html": "<font color='#FACC15'><b>VIP UYELIK</b></font><br><font color='#FFFFFF'>Ozel Skinler &bull; Bicak &bull; Eldiven &bull; Tag</font>",
+      "center_html_duration": 6
+    },
+    {
+      "id": "website",
+      "triggers": [
+        "website",
+        "site",
+        "web"
+      ],
+      "description": "Sunucu web sitesi",
+      "cooldown_player": 5,
+      "visibility": "self",
+      "chat_lines": [
+        "{prefix} {green}Web Sitemiz: {white}https://sunucunuz.com"
+      ]
+    },
+    {
+      "id": "skin_alias",
+      "triggers": [
+        "skin",
+        "bicak",
+        "eldiven"
+      ],
+      "description": "Skin menusunu acar (ws kisayolu)",
+      "silent": true,
+      "visibility": "self",
+      "client_commands": [
+        "ws {args}"
+      ]
+    },
+    {
+      "id": "bolge_alias",
+      "triggers": [
+        "bolge",
+        "bolgekur"
+      ],
+      "description": "Bolge menusunu acar (zones kisayolu)",
+      "permission": "zones.admin",
+      "silent": true,
+      "visibility": "self",
+      "client_commands": [
+        "zones {args}"
+      ]
+    }
+  ]
+}
