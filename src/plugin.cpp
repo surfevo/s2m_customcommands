@@ -25,8 +25,6 @@
 
 namespace fs = std::filesystem;
 
-SOURCE2MOD_GLOBALVARS();
-
 namespace s2m_customcommands
 {
 
@@ -176,6 +174,7 @@ private:
 
 S2MCustomCommandsPlugin g_Plugin;
 SOURCE2MOD_EXPOSE(g_Plugin);
+SOURCE2MOD_GLOBALVARS();
 
 bool S2MCustomCommandsPlugin::Load(ISource2ModAPI* api, char* error, size_t maxlen, bool late)
 {
@@ -487,13 +486,13 @@ void S2MCustomCommandsPlugin::ExecuteCustomCommand(CCSPlayerController* player, 
     }
 
     // Server console command execution
-    if (!cmd.serverCommands.empty() && g_pEngineServer2)
+    if (!cmd.serverCommands.empty() && g_pEngineServer)
     {
         for (const auto& rawCmd : cmd.serverCommands)
         {
             const std::string expanded = CommandConfig::Trim(CommandConfig::ExpandPlaceholders(rawCmd, ctx, true));
             if (!expanded.empty())
-                g_pEngineServer2->ServerCommand((expanded + "\n").c_str());
+                g_pEngineServer->ServerCommand((expanded + "\n").c_str());
         }
     }
 }
