@@ -125,7 +125,7 @@ void ParseChatInvocation(std::string_view message, bool& outIsTrigger, bool& out
 
 double NowSeconds()
 {
-    if (CGlobalVars* gv = GetGlobalVars(); gv && gv->curtime > 0.0f)
+    if (CGlobalVars* gv = (g_pSource2ModAPI ? g_pSource2ModAPI->GetGlobalVars() : nullptr); gv && gv->curtime > 0.0f)
         return static_cast<double>(gv->curtime);
     const auto now = std::chrono::steady_clock::now().time_since_epoch();
     return std::chrono::duration<double>(now).count();
@@ -343,7 +343,7 @@ CommandContextData S2MCustomCommandsPlugin::BuildPlayerContext(
 void S2MCustomCommandsPlugin::SendFormattedChat(int slot, std::string_view rawText, const CommandContextData& ctx) const
 {
     if (!g_pSource2ModClients || rawText.empty()) return;
-    CCSPlayerController* p = CCSPlayerController::FromSlot(slot);
+    CCSPlayerController* p = CBasePlayerController::FromSlot(slot);
     if (!p || p->IsBot() || !p->IsConnected()) return;
     const std::string expanded = CommandConfig::ExpandPlaceholders(rawText, ctx, false);
     const std::string colored = CommandConfig::FormatChatColors(expanded);
@@ -436,11 +436,11 @@ void S2MCustomCommandsPlugin::ExecuteCustomCommand(CCSPlayerController* player, 
     }
     else
     {
-        CGlobalVars* gv = GetGlobalVars();
+        CGlobalVars* gv = (g_pSource2ModAPI ? g_pSource2ModAPI->GetGlobalVars() : nullptr);
         const int maxClients = gv ? gv->maxClients : 64;
         for (int s = 0; s < maxClients; ++s)
         {
-            CCSPlayerController* target = CCSPlayerController::FromSlot(s);
+            CCSPlayerController* target = CBasePlayerController::FromSlot(s);
             if (!target || target->IsBot() || !target->IsConnected()) continue;
             if (cmd.visibility == CommandVisibility::Team && target->m_iTeamNum != ctx.teamNum)
                 continue;
@@ -547,7 +547,7 @@ void S2MCustomCommandsPlugin::OnHelpCommand(const Source2ModCommandContext& ctx,
 {
     if (post) return;
     const int slot = ctx.GetPlayerSlot().Get();
-    CCSPlayerController* player = (slot >= 0) ? CCSPlayerController::FromSlot(slot) : nullptr;
+    CCSPlayerController* player = (slot >= 0) ? CBasePlayerController::FromSlot(slot) : nullptr;
     if (!player)
     {
         REPLY_TO_COMMAND(ctx, "%s %zu ozel komut yuklu.", m_config.chatPrefix.c_str(), m_config.commands.size());
